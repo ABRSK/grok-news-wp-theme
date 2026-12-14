@@ -1,0 +1,42 @@
+# Grok News (WordPress theme)
+
+Installable WordPress theme that recreates the **grok.com/news** editorial feed: fixed header, “What’s new in Grok” hero, featured story, card row, and dense dated list.
+
+## Theme Name
+
+**Grok News**
+
+## Install
+
+1. Copy this entire folder into your WordPress themes directory:
+
+   ```bash
+   cp -R /path/to/wp-theme /path/to/wordpress/wp-content/themes/grok-news
+   ```
+
+   Or zip the folder and upload via **Appearance → Themes → Add New → Upload Theme**.
+
+2. In wp-admin go to **Appearance → Themes** and activate **Grok News**.
+
+3. (Recommended) Create a few posts with featured images and categories (e.g. “Grok Build”, “Grok Bot”). Sticky the post you want as the large featured story.
+
+4. (Optional) **Appearance → Menus** — assign a menu to **Primary**.
+
+## Layout mapping
+
+| grok.com/news | This theme |
+|---------------|------------|
+| Featured hero article | Sticky post, else latest post |
+| 3 image cards | Next 3 posts |
+| Dated list + “Read” | Remaining posts |
+| Category uppercase label | First post category |
+| Dates like `14 Dec 2026` | Custom `j M Y` |
+
+## Design notes
+
+See `DESIGN-TOKENS.md` for colors, type, spacing, and known gaps vs the live site (proprietary `xVf` font → Geist Sans; mega-menus not cloned).
+
+## Requirements
+
+- WordPress 6.0+
+- PHP 7.4+

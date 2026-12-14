@@ -1,0 +1,17 @@
+/*
+Theme Name: Grok News
+Theme URI: https://grok.com/news
+Author: WP Theme Project
+Author URI: https://grok.com
+Description: A WordPress news theme that recreates the look and feel of grok.com/news — light editorial feed, featured story, card grid, and dense article list.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: grok-news
+Tags: blog, news, custom-menu, featured-images, translation-ready, block-styles
+*/
+
+/* Main styles live in assets/css/theme.css (enqueued via functions.php). */
