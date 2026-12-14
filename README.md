@@ -22,6 +22,10 @@ Installable WordPress theme that recreates the **grok.com/news** editorial feed:
 
 4. (Optional) **Appearance → Menus** — assign a menu to **Primary**.
 
+## Color scheme
+
+The site follows the visitor’s device light/dark setting by default. A moon/sun button in the header toggles the scheme; the choice is stored in the browser (`localStorage`) and reused on later visits.
+
 ## Layout mapping
 
 | grok.com/news | This theme |

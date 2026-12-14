@@ -40,9 +40,17 @@ HSL components unless noted:
 - Category chip: 11px uppercase mono, tracking `0.02em`
 - Eyebrow: 13px “GROK | News”
 
+## Color scheme (day / night)
+
+- Default: follows `prefers-color-scheme` (device setting)
+- Header icon toggles light ↔ dark; choice saved in `localStorage` key `grok-news-color-scheme`
+- Early inline script in `header.php` prevents flash before paint
+- Dark tokens mirror grok.com `.dark .grok-com` (`background 30 5% 7%`, card surface `#181716`, etc.)
+
 ## Gaps vs live site
 
 - Proprietary `xVf` font not redistributed
 - Mega-menu flyouts / product cards not recreated (simple nav)
 - Auth / app CTAs link out or to home URL
 - Live CMS feed approximated with WP posts + categories
+

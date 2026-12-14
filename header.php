@@ -9,6 +9,21 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+	(function () {
+		try {
+			var key = 'grok-news-color-scheme';
+			var stored = localStorage.getItem(key);
+			var scheme = (stored === 'light' || stored === 'dark')
+				? stored
+				: (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+			var root = document.documentElement;
+			root.classList.toggle('dark', scheme === 'dark');
+			root.setAttribute('data-theme', scheme);
+			root.style.colorScheme = scheme;
+		} catch (e) {}
+	})();
+	</script>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -44,6 +59,22 @@
 			</nav>
 
 			<div class="gn-header__actions">
+				<button
+					class="gn-theme-toggle"
+					type="button"
+					aria-pressed="false"
+					data-label-dark="<?php esc_attr_e( 'Switch to dark mode', 'grok-news' ); ?>"
+					data-label-light="<?php esc_attr_e( 'Switch to light mode', 'grok-news' ); ?>"
+					aria-label="<?php esc_attr_e( 'Switch color scheme', 'grok-news' ); ?>"
+				>
+					<svg class="gn-theme-toggle__icon gn-theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="M21 14.3A8.5 8.5 0 0 1 9.7 3 7 7 0 1 0 21 14.3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+					</svg>
+					<svg class="gn-theme-toggle__icon gn-theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/>
+						<path d="M12 2.5v2.25M12 19.25V21.5M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12H4.75M19.25 12H21.5M4.4 19.6l1.6-1.6M18 6l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+					</svg>
+				</button>
 				<a class="gn-btn gn-btn--primary gn-btn--sm gn-header__try" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<?php esc_html_e( 'Try Grok', 'grok-news' ); ?>
 				</a>

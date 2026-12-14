@@ -35,6 +35,39 @@
 	--radius-featured: 28px;
 	--radius-card: 16px;
 	--radius-pill: 999px;
+	color-scheme: light;
+}
+
+/* Dark scheme — tokens from grok.com .dark .grok-com */
+html.dark {
+	--background: 30 5% 7%;
+	--background-hover: 30 5% 12%;
+	--foreground: 0 0% 99%;
+	--primary: 0 0% 99%;
+	--primary-hover: 0 0% 87%;
+	--secondary: 0 0% 62%;
+	--border: 30 5% 16%;
+	--card: 30 5% 9%;
+	--gc-card-surface: #181716;
+	--page-wash: #131211;
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]):not(.dark) {
+		/* Applied via JS; this is a no-JS fallback */
+		--background: 30 5% 7%;
+		--background-hover: 30 5% 12%;
+		--foreground: 0 0% 99%;
+		--primary: 0 0% 99%;
+		--primary-hover: 0 0% 87%;
+		--secondary: 0 0% 62%;
+		--border: 30 5% 16%;
+		--card: 30 5% 9%;
+		--gc-card-surface: #181716;
+		--page-wash: #131211;
+		color-scheme: dark;
+	}
 }
 
 *,
@@ -202,6 +235,47 @@ button {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
+}
+
+.gn-theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: var(--radius-pill);
+	color: hsl(var(--primary));
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gn-theme-toggle:hover {
+	background: color-mix(in srgb, hsl(var(--primary)) 6%, transparent);
+}
+
+.gn-theme-toggle:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px color-mix(in srgb, hsl(var(--primary)) 30%, transparent);
+}
+
+.gn-theme-toggle__icon {
+	display: none;
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+html:not(.dark) .gn-theme-toggle__icon--moon,
+html.dark .gn-theme-toggle__icon--sun {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not([data-theme="light"]):not(.dark) .gn-theme-toggle__icon--sun {
+		display: block;
+	}
+
+	html:not([data-theme="light"]):not(.dark) .gn-theme-toggle__icon--moon {
+		display: none;
+	}
 }
 
 .gn-btn {

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.0.0' );
+define( 'GROK_NEWS_VERSION', '1.1.0' );
 
 /**
  * Theme setup.
