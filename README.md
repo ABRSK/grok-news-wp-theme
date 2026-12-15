@@ -22,6 +22,13 @@ Installable WordPress theme that recreates the **grok.com/news** editorial feed:
 
 4. (Optional) **Appearance → Menus** — assign a menu to **Primary**.
 
+## Edit the “What’s new…” hero
+
+1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
+2. Open the **News Hero** section.
+3. Change eyebrow, headline (use a line break to wrap the title), lede lines, and CTA labels/URLs.
+4. **Publish**.
+
 ## Color scheme
 
 The site follows the visitor’s device light/dark setting by default. A moon/sun button in the header toggles the scheme; the choice is stored in the browser (`localStorage`) and reused on later visits.

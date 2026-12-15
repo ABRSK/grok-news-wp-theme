@@ -9,7 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.1.1' );
+define( 'GROK_NEWS_VERSION', '1.2.0' );
+
+require get_template_directory() . '/inc/customizer.php';
 
 /**
  * Theme setup.

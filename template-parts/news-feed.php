@@ -9,40 +9,54 @@ $parts    = grok_news_partition_posts();
 $featured = $parts['featured'];
 $cards    = $parts['cards'];
 $list     = $parts['list'];
+
+$eyebrow_brand  = grok_news_get_hero_mod( 'eyebrow_brand' );
+$eyebrow_label  = grok_news_get_hero_mod( 'eyebrow_label' );
+$lede_strong    = grok_news_get_hero_mod( 'lede_strong' );
+$lede_secondary = grok_news_get_hero_mod( 'lede_secondary' );
+$cta1_label     = grok_news_get_hero_mod( 'cta_primary_label' );
+$cta2_label     = grok_news_get_hero_mod( 'cta_secondary_label' );
+$cta1_url       = grok_news_hero_cta_url( 'cta_primary_url' );
+$cta2_url       = grok_news_hero_cta_url( 'cta_secondary_url' );
 ?>
 
 <section class="gn-page-hero">
 	<div class="gn-container">
 		<div class="gn-eyebrow">
-			<span class="gn-eyebrow__brand"><?php esc_html_e( 'Grok', 'grok-news' ); ?></span>
-			<span class="gn-eyebrow__sep"><?php esc_html_e( 'News', 'grok-news' ); ?></span>
+			<span class="gn-eyebrow__brand"><?php echo esc_html( $eyebrow_brand ); ?></span>
+			<span class="gn-eyebrow__sep"><?php echo esc_html( $eyebrow_label ); ?></span>
 		</div>
 
 		<div class="gn-page-hero__grid">
 			<div class="gn-page-hero__title-wrap">
 				<h1 class="gn-page-hero__title">
-					<?php
-					echo wp_kses(
-						__( "What's new<br /> in Grok.", 'grok-news' ),
-						array( 'br' => array() )
-					);
-					?>
+					<?php echo wp_kses( grok_news_hero_title_html(), array( 'br' => array() ) ); ?>
 				</h1>
 			</div>
 			<div class="gn-page-hero__lede-wrap">
 				<p class="gn-page-hero__lede">
-					<strong><?php esc_html_e( 'News and updates for Grok.', 'grok-news' ); ?></strong>
-					<span><?php esc_html_e( 'New features, releases and integrations across Grok, Imagine, Voice, Build and Bot.', 'grok-news' ); ?></span>
+					<?php if ( '' !== $lede_strong ) : ?>
+						<strong><?php echo esc_html( $lede_strong ); ?></strong>
+					<?php endif; ?>
+					<?php if ( '' !== $lede_secondary ) : ?>
+						<span><?php echo esc_html( $lede_secondary ); ?></span>
+					<?php endif; ?>
 				</p>
 			</div>
-			<div class="gn-page-hero__ctas">
-				<a class="gn-btn gn-btn--primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php esc_html_e( 'Try Grok', 'grok-news' ); ?>
-				</a>
-				<a class="gn-btn gn-btn--ghost" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php esc_html_e( 'Release notes', 'grok-news' ); ?>
-				</a>
-			</div>
+			<?php if ( '' !== $cta1_label || '' !== $cta2_label ) : ?>
+				<div class="gn-page-hero__ctas">
+					<?php if ( '' !== $cta1_label ) : ?>
+						<a class="gn-btn gn-btn--primary" href="<?php echo esc_url( $cta1_url ); ?>">
+							<?php echo esc_html( $cta1_label ); ?>
+						</a>
+					<?php endif; ?>
+					<?php if ( '' !== $cta2_label ) : ?>
+						<a class="gn-btn gn-btn--ghost" href="<?php echo esc_url( $cta2_url ); ?>">
+							<?php echo esc_html( $cta2_label ); ?>
+						</a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php if ( $featured ) : ?>

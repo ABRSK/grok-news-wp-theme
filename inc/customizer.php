@@ -1,0 +1,181 @@
+<?php
+/**
+ * Theme Customizer — news hero copy.
+ *
+ * @package Grok_News
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Default hero strings (match previous hard-coded copy).
+ *
+ * @return array<string, string>
+ */
+function grok_news_hero_defaults() {
+	return array(
+		'eyebrow_brand'   => __( 'Grok', 'grok-news' ),
+		'eyebrow_label'   => __( 'News', 'grok-news' ),
+		'title'           => __( "What's new\nin Grok.", 'grok-news' ),
+		'lede_strong'     => __( 'News and updates for Grok.', 'grok-news' ),
+		'lede_secondary'  => __( 'New features, releases and integrations across Grok, Imagine, Voice, Build and Bot.', 'grok-news' ),
+		'cta_primary_label'   => __( 'Try Grok', 'grok-news' ),
+		'cta_primary_url'     => '',
+		'cta_secondary_label' => __( 'Release notes', 'grok-news' ),
+		'cta_secondary_url'   => '',
+	);
+}
+
+/**
+ * Theme mod with default fallback.
+ *
+ * @param string $key Setting key without prefix.
+ * @return string
+ */
+function grok_news_get_hero_mod( $key ) {
+	$defaults = grok_news_hero_defaults();
+	$default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+	$value    = get_theme_mod( 'grok_news_hero_' . $key, $default );
+	return is_string( $value ) ? $value : $default;
+}
+
+/**
+ * Register Customizer section and controls.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer.
+ */
+function grok_news_customize_register( $wp_customize ) {
+	$defaults = grok_news_hero_defaults();
+
+	$wp_customize->add_section(
+		'grok_news_hero',
+		array(
+			'title'       => __( 'News Hero', 'grok-news' ),
+			'description' => __( 'Edit the “What’s new…” block on the news feed.', 'grok-news' ),
+			'priority'    => 30,
+		)
+	);
+
+	$text_settings = array(
+		'eyebrow_brand'        => array( __( 'Eyebrow brand', 'grok-news' ), 'text' ),
+		'eyebrow_label'        => array( __( 'Eyebrow label', 'grok-news' ), 'text' ),
+		'lede_strong'         => array( __( 'Lede (emphasized)', 'grok-news' ), 'text' ),
+		'lede_secondary'      => array( __( 'Lede (secondary)', 'grok-news' ), 'textarea' ),
+		'cta_primary_label'   => array( __( 'Primary button label', 'grok-news' ), 'text' ),
+		'cta_secondary_label' => array( __( 'Secondary button label', 'grok-news' ), 'text' ),
+	);
+
+	foreach ( $text_settings as $key => $meta ) {
+		$label      = $meta[0];
+		$type       = $meta[1];
+		$setting_id = 'grok_news_hero_' . $key;
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => $defaults[ $key ],
+				'sanitize_callback' => 'sanitize_text_field',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'label'   => $label,
+				'section' => 'grok_news_hero',
+				'type'    => $type,
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'grok_news_hero_title',
+		array(
+			'default'           => $defaults['title'],
+			'sanitize_callback' => 'grok_news_sanitize_hero_title',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'grok_news_hero_title',
+		array(
+			'label'       => __( 'Headline', 'grok-news' ),
+			'description' => __( 'Use a line break where the title should wrap (e.g. after “What’s new”).', 'grok-news' ),
+			'section'     => 'grok_news_hero',
+			'type'        => 'textarea',
+		)
+	);
+
+	$url_settings = array(
+		'cta_primary_url'   => __( 'Primary button URL', 'grok-news' ),
+		'cta_secondary_url' => __( 'Secondary button URL', 'grok-news' ),
+	);
+
+	foreach ( $url_settings as $key => $label ) {
+		$setting_id = 'grok_news_hero_' . $key;
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => $defaults[ $key ],
+				'sanitize_callback' => 'esc_url_raw',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'label'       => $label,
+				'description' => __( 'Leave empty to use the site home URL.', 'grok-news' ),
+				'section'     => 'grok_news_hero',
+				'type'        => 'url',
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'grok_news_customize_register' );
+
+/**
+ * Sanitize headline; keep line breaks as newlines.
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function grok_news_sanitize_hero_title( $value ) {
+	$value = is_string( $value ) ? $value : '';
+	$value = wp_kses( $value, array() );
+	$value = str_replace( array( "\r\n", "\r" ), "\n", $value );
+	return trim( $value );
+}
+
+/**
+ * Resolve CTA URL (empty → home).
+ *
+ * @param string $key cta_primary_url|cta_secondary_url.
+ * @return string
+ */
+function grok_news_hero_cta_url( $key ) {
+	$url = grok_news_get_hero_mod( $key );
+	$url = is_string( $url ) ? trim( $url ) : '';
+	if ( '' === $url ) {
+		return home_url( '/' );
+	}
+	return $url;
+}
+
+/**
+ * Headline HTML with <br> for line breaks.
+ *
+ * @return string Escaped HTML.
+ */
+function grok_news_hero_title_html() {
+	$title = grok_news_get_hero_mod( 'title' );
+	$lines = preg_split( '/\n+/', $title );
+	$lines = array_map( 'trim', is_array( $lines ) ? $lines : array( $title ) );
+	$lines = array_filter( $lines, 'strlen' );
+	if ( empty( $lines ) ) {
+		$lines = array( grok_news_hero_defaults()['title'] );
+	}
+	$escaped = array_map( 'esc_html', $lines );
+	return implode( '<br />', $escaped );
+}
