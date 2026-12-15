@@ -523,14 +523,10 @@ html.dark .gn-theme-toggle__icon--sun {
 		font-size: 68px;
 		padding-right: 2.5rem;
 	}
-
-	.gn-page-hero__title br {
-		display: block;
-	}
 }
 
 .gn-page-hero__title br {
-	display: none;
+	display: block;
 }
 
 .gn-page-hero__lede {

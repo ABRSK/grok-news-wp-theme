@@ -26,7 +26,7 @@ Installable WordPress theme that recreates the **grok.com/news** editorial feed:
 
 1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
 2. Open the **News Hero** section.
-3. Change eyebrow, headline (use a line break to wrap the title), lede lines, and CTA labels/URLs.
+3. Change eyebrow, headline (press Enter for a real line break on the site), lede lines, and CTA labels/URLs.
 4. **Publish**.
 
 ## Color scheme

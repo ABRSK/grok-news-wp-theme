@@ -36,10 +36,10 @@ $cta2_url       = grok_news_hero_cta_url( 'cta_secondary_url' );
 			<div class="gn-page-hero__lede-wrap">
 				<p class="gn-page-hero__lede">
 					<?php if ( '' !== $lede_strong ) : ?>
-						<strong><?php echo esc_html( $lede_strong ); ?></strong>
+						<strong><?php echo wp_kses( grok_news_multiline_html( $lede_strong ), array( 'br' => array() ) ); ?></strong>
 					<?php endif; ?>
 					<?php if ( '' !== $lede_secondary ) : ?>
-						<span><?php echo esc_html( $lede_secondary ); ?></span>
+						<span><?php echo wp_kses( grok_news_multiline_html( $lede_secondary ), array( 'br' => array() ) ); ?></span>
 					<?php endif; ?>
 				</p>
 			</div>

@@ -71,11 +71,12 @@ function grok_news_customize_register( $wp_customize ) {
 		$label      = $meta[0];
 		$type       = $meta[1];
 		$setting_id = 'grok_news_hero_' . $key;
+		$sanitize   = ( 'textarea' === $type ) ? 'grok_news_sanitize_multiline_text' : 'sanitize_text_field';
 		$wp_customize->add_setting(
 			$setting_id,
 			array(
 				'default'           => $defaults[ $key ],
-				'sanitize_callback' => 'sanitize_text_field',
+				'sanitize_callback' => $sanitize,
 				'transport'         => 'refresh',
 			)
 		);
@@ -93,7 +94,7 @@ function grok_news_customize_register( $wp_customize ) {
 		'grok_news_hero_title',
 		array(
 			'default'           => $defaults['title'],
-			'sanitize_callback' => 'grok_news_sanitize_hero_title',
+			'sanitize_callback' => 'grok_news_sanitize_multiline_text',
 			'transport'         => 'refresh',
 		)
 	);
@@ -136,14 +137,14 @@ function grok_news_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'grok_news_customize_register' );
 
 /**
- * Sanitize headline; keep line breaks as newlines.
+ * Sanitize multiline Customizer text; keep real newlines.
  *
  * @param string $value Raw value.
  * @return string
  */
-function grok_news_sanitize_hero_title( $value ) {
+function grok_news_sanitize_multiline_text( $value ) {
 	$value = is_string( $value ) ? $value : '';
-	$value = wp_kses( $value, array() );
+	$value = sanitize_textarea_field( $value );
 	$value = str_replace( array( "\r\n", "\r" ), "\n", $value );
 	return trim( $value );
 }
@@ -164,18 +165,31 @@ function grok_news_hero_cta_url( $key ) {
 }
 
 /**
+ * Turn stored newlines into escaped HTML with <br>.
+ *
+ * @param string $text Plain text (may contain newlines).
+ * @return string Escaped HTML.
+ */
+function grok_news_multiline_html( $text ) {
+	$text = is_string( $text ) ? $text : '';
+	$text = str_replace( array( "\r\n", "\r" ), "\n", $text );
+	$text = trim( $text );
+	if ( '' === $text ) {
+		return '';
+	}
+	return nl2br( esc_html( $text ), false );
+}
+
+/**
  * Headline HTML with <br> for line breaks.
  *
  * @return string Escaped HTML.
  */
 function grok_news_hero_title_html() {
 	$title = grok_news_get_hero_mod( 'title' );
-	$lines = preg_split( '/\n+/', $title );
-	$lines = array_map( 'trim', is_array( $lines ) ? $lines : array( $title ) );
-	$lines = array_filter( $lines, 'strlen' );
-	if ( empty( $lines ) ) {
-		$lines = array( grok_news_hero_defaults()['title'] );
+	$html  = grok_news_multiline_html( $title );
+	if ( '' === $html ) {
+		$html = grok_news_multiline_html( grok_news_hero_defaults()['title'] );
 	}
-	$escaped = array_map( 'esc_html', $lines );
-	return implode( '<br />', $escaped );
+	return $html;
 }
