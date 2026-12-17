@@ -71,12 +71,22 @@
 		media.addListener(onSystemChange);
 	}
 
+	var progressBar = document.querySelector('.gn-scroll-progress');
+
 	function onScroll() {
-		if (!header) return;
-		header.classList.toggle('is-scrolled', window.scrollY > 8);
+		if (header) {
+			header.classList.toggle('is-scrolled', window.scrollY > 8);
+		}
+		if (!progressBar) return;
+		var scrolling = document.scrollingElement || document.documentElement;
+		var max = scrolling.scrollHeight - window.innerHeight;
+		var p = max > 0 ? Math.min(1, Math.max(0, scrolling.scrollTop / max)) : 0;
+		progressBar.style.setProperty('--gn-scroll', p.toFixed(4));
 	}
 
 	window.addEventListener('scroll', onScroll, { passive: true });
+	window.addEventListener('resize', onScroll);
+	window.addEventListener('load', onScroll);
 	onScroll();
 
 	if (menuToggle && mobileNav) {

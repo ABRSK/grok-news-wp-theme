@@ -92,6 +92,7 @@
 				</button>
 			</div>
 		</div>
+		<div class="gn-scroll-progress" aria-hidden="true"></div>
 	</header>
 
 	<nav id="gn-mobile-nav" class="gn-mobile-nav" aria-label="<?php esc_attr_e( 'Mobile', 'grok-news' ); ?>">

@@ -160,6 +160,26 @@ body.admin-bar .gn-mobile-nav {
 	border-bottom-color: hsl(var(--border));
 }
 
+/* Reading-progress hairline, pinned to the header’s bottom edge (Grokipedia #read-progress). */
+.gn-scroll-progress {
+	position: absolute;
+	left: 0;
+	top: calc(100% + 1px);
+	z-index: 2;
+	width: 100%;
+	height: 1px;
+	transform: scaleX(var(--gn-scroll, 0));
+	transform-origin: left center;
+	background: color-mix(in srgb, hsl(var(--foreground)) 60%, transparent);
+	pointer-events: none;
+}
+
+@media print {
+	.gn-scroll-progress {
+		display: none;
+	}
+}
+
 .gn-header__inner {
 	position: relative;
 	display: flex;
