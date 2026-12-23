@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme Customizer — news hero copy and article labels.
+ * Theme Customizer — news hero copy, article labels, and feed counts.
  *
  * @package Grok_News
  */
@@ -135,6 +135,61 @@ function grok_news_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_section(
+		'grok_news_feed',
+		array(
+			'title'       => __( 'News feed', 'grok-news' ),
+			'description' => __( 'How many posts appear under the featured story on the homepage.', 'grok-news' ),
+			'priority'    => 32,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'grok_news_feed_card_count',
+		array(
+			'default'           => 3,
+			'sanitize_callback' => 'grok_news_sanitize_feed_card_count',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'grok_news_feed_card_count',
+		array(
+			'label'       => __( 'Image cards', 'grok-news' ),
+			'description' => __( 'Number of image cards below the featured story. Multiples of 3 only.', 'grok-news' ),
+			'section'     => 'grok_news_feed',
+			'type'        => 'select',
+			'choices'     => array(
+				3 => '3',
+				6 => '6',
+				9 => '9',
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'grok_news_feed_list_count',
+		array(
+			'default'           => 4,
+			'sanitize_callback' => 'grok_news_sanitize_feed_list_count',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'grok_news_feed_list_count',
+		array(
+			'label'       => __( 'List posts', 'grok-news' ),
+			'description' => __( 'Number of text-only posts under the image cards. Enter 0–50.', 'grok-news' ),
+			'section'     => 'grok_news_feed',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 50,
+				'step' => 1,
+			),
+		)
+	);
+
 	$url_settings = array(
 		'cta_primary_url'   => __( 'Primary button URL', 'grok-news' ),
 		'cta_secondary_url' => __( 'Secondary button URL', 'grok-news' ),
@@ -162,6 +217,80 @@ function grok_news_customize_register( $wp_customize ) {
 	}
 }
 add_action( 'customize_register', 'grok_news_customize_register' );
+
+/**
+ * Allowed image-card counts on the news feed.
+ *
+ * @return int[]
+ */
+function grok_news_feed_card_choices() {
+	return array( 3, 6, 9 );
+}
+
+/**
+ * Sanitize image-card count to 3, 6, or 9.
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function grok_news_sanitize_feed_card_count( $value ) {
+	$value = (int) $value;
+	return in_array( $value, grok_news_feed_card_choices(), true ) ? $value : 3;
+}
+
+/**
+ * Image-card count from the Customizer.
+ *
+ * @return int
+ */
+function grok_news_feed_card_count() {
+	return grok_news_sanitize_feed_card_count( get_theme_mod( 'grok_news_feed_card_count', 3 ) );
+}
+
+/**
+ * Maximum list posts allowed on one news-feed page.
+ *
+ * @return int
+ */
+function grok_news_feed_list_count_max() {
+	return 50;
+}
+
+/**
+ * Sanitize list-post count to 0–50.
+ *
+ * @param mixed $value Raw value.
+ * @return int
+ */
+function grok_news_sanitize_feed_list_count( $value ) {
+	$value = (int) $value;
+	if ( $value < 0 ) {
+		return 0;
+	}
+	$max = grok_news_feed_list_count_max();
+	if ( $value > $max ) {
+		return $max;
+	}
+	return $value;
+}
+
+/**
+ * List-post count from the Customizer.
+ *
+ * @return int
+ */
+function grok_news_feed_list_count() {
+	return grok_news_sanitize_feed_list_count( get_theme_mod( 'grok_news_feed_list_count', 4 ) );
+}
+
+/**
+ * Posts needed for featured + cards + list on one feed page.
+ *
+ * @return int
+ */
+function grok_news_feed_posts_per_page() {
+	return 1 + grok_news_feed_card_count() + grok_news_feed_list_count();
+}
 
 /**
  * Default reading-time suffix.

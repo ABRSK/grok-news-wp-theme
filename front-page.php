@@ -13,7 +13,7 @@ $news_query = new WP_Query(
 	array(
 		'post_type'           => 'post',
 		'post_status'         => 'publish',
-		'posts_per_page'      => (int) get_option( 'posts_per_page', 10 ),
+		'posts_per_page'      => grok_news_feed_posts_per_page(),
 		'paged'               => $paged,
 		'ignore_sticky_posts' => false,
 	)

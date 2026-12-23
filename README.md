@@ -38,6 +38,16 @@ The featured story and single posts show a computed reading time such as `4 min 
 3. Change **Reading time label** — for example to `минут чтения`. The number of minutes stays automatic.
 4. **Publish**.
 
+## Homepage post counts
+
+Below the featured story, the homepage shows image cards and then a text-only list.
+
+1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
+2. Open the **News feed** section.
+3. Set **Image cards** to **3**, **6**, or **9** (default 3).
+4. Set **List posts** to any whole number from **0** to **50** (default 4). `0` hides the list. The maximum of 50 keeps the homepage query bounded.
+5. **Publish**.
+
 ## Color scheme
 
 The site follows the visitor’s device light/dark setting by default. A moon/sun button in the header toggles the scheme; the choice is stored in the browser (`localStorage`) and reused on later visits.
@@ -47,8 +57,8 @@ The site follows the visitor’s device light/dark setting by default. A moon/su
 | grok.com/news | This theme |
 |---------------|------------|
 | Featured hero article | Sticky post, else latest post |
-| 3 image cards | Next 3 posts |
-| Dated list + “Read” | Remaining posts |
+| Image cards | Next 3, 6, or 9 posts (Customizer → News feed) |
+| Dated list + “Read” | Next list posts, default 4 (Customizer → News feed, max 50) |
 | Category uppercase label | First post category |
 | Dates like `14 Dec 2026` | Custom `j M Y` |
 

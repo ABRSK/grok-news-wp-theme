@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.2.6' );
+define( 'GROK_NEWS_VERSION', '1.2.7' );
 
 require get_template_directory() . '/inc/customizer.php';
 
@@ -266,8 +266,23 @@ function grok_news_partition_posts() {
 	}
 
 	$featured = array_shift( $unique );
-	$cards    = array_splice( $unique, 0, 3 );
-	$list     = $unique;
+	$cards    = array_splice( $unique, 0, grok_news_feed_card_count() );
+	$list     = array_splice( $unique, 0, grok_news_feed_list_count() );
 
 	return compact( 'featured', 'cards', 'list' );
 }
+
+/**
+ * Size the blog index query to featured + cards + list.
+ *
+ * @param WP_Query $query Query.
+ */
+function grok_news_feed_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+	if ( $query->is_home() ) {
+		$query->set( 'posts_per_page', grok_news_feed_posts_per_page() );
+	}
+}
+add_action( 'pre_get_posts', 'grok_news_feed_query' );
