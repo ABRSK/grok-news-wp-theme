@@ -29,6 +29,15 @@ Installable WordPress theme that recreates the **grok.com/news** editorial feed:
 3. Change eyebrow, headline (press Enter for a real line break on the site), lede lines, and CTA labels/URLs.
 4. **Publish**.
 
+## Edit the reading-time label
+
+The featured story and single posts show a computed reading time such as `4 min read`.
+
+1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
+2. Open the **Article** section.
+3. Change **Reading time label** — for example to `минут чтения`. The number of minutes stays automatic.
+4. **Publish**.
+
 ## Color scheme
 
 The site follows the visitor’s device light/dark setting by default. A moon/sun button in the header toggles the scheme; the choice is stored in the browser (`localStorage`) and reused on later visits.

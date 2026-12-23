@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme Customizer — news hero copy.
+ * Theme Customizer — news hero copy and article labels.
  *
  * @package Grok_News
  */
@@ -108,6 +108,33 @@ function grok_news_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_section(
+		'grok_news_article',
+		array(
+			'title'       => __( 'Article', 'grok-news' ),
+			'description' => __( 'Labels shown on posts and the featured story.', 'grok-news' ),
+			'priority'    => 31,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'grok_news_read_time_label',
+		array(
+			'default'           => grok_news_read_time_label_default(),
+			'sanitize_callback' => 'grok_news_sanitize_read_time_label',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'grok_news_read_time_label',
+		array(
+			'label'       => __( 'Reading time label', 'grok-news' ),
+			'description' => __( 'Shown after the minute count, for example “min read” or “минут чтения”.', 'grok-news' ),
+			'section'     => 'grok_news_article',
+			'type'        => 'text',
+		)
+	);
+
 	$url_settings = array(
 		'cta_primary_url'   => __( 'Primary button URL', 'grok-news' ),
 		'cta_secondary_url' => __( 'Secondary button URL', 'grok-news' ),
@@ -135,6 +162,38 @@ function grok_news_customize_register( $wp_customize ) {
 	}
 }
 add_action( 'customize_register', 'grok_news_customize_register' );
+
+/**
+ * Default reading-time suffix.
+ *
+ * @return string
+ */
+function grok_news_read_time_label_default() {
+	return __( 'min read', 'grok-news' );
+}
+
+/**
+ * Sanitize the reading-time suffix; empty falls back to the default.
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function grok_news_sanitize_read_time_label( $value ) {
+	$value = sanitize_text_field( is_string( $value ) ? $value : '' );
+	return '' === $value ? grok_news_read_time_label_default() : $value;
+}
+
+/**
+ * Reading-time suffix from the Customizer.
+ *
+ * @return string
+ */
+function grok_news_read_time_label() {
+	$default = grok_news_read_time_label_default();
+	$value   = get_theme_mod( 'grok_news_read_time_label', $default );
+	$value   = is_string( $value ) ? trim( $value ) : '';
+	return '' === $value ? $default : $value;
+}
 
 /**
  * Sanitize multiline Customizer text; keep real newlines.

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.2.4' );
+define( 'GROK_NEWS_VERSION', '1.2.5' );
 
 require get_template_directory() . '/inc/customizer.php';
 
@@ -218,8 +218,7 @@ function grok_news_read_time( $post_id = null ) {
 	$content = get_post_field( 'post_content', $post_id );
 	$words   = grok_news_word_count( $content );
 	$minutes = max( 1, (int) ceil( $words / 200 ) );
-	/* translators: %d: minutes */
-	return sprintf( _n( '%d min read', '%d min read', $minutes, 'grok-news' ), $minutes );
+	return trim( $minutes . ' ' . grok_news_read_time_label() );
 }
 
 /**
