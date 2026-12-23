@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.2.2' );
+define( 'GROK_NEWS_VERSION', '1.2.3' );
 
 require get_template_directory() . '/inc/customizer.php';
 
@@ -189,7 +189,26 @@ function grok_news_nav_link_atts( $atts, $item, $args ) {
 add_filter( 'nav_menu_link_attributes', 'grok_news_nav_link_atts', 10, 3 );
 
 /**
- * Rough read-time label for featured stories.
+ * Count words in a Unicode string (Latin, Cyrillic, and other scripts).
+ *
+ * @param string $text Raw or HTML text.
+ * @return int
+ */
+function grok_news_word_count( $text ) {
+	$plain = wp_strip_all_tags( strip_shortcodes( (string) $text ) );
+	$plain = html_entity_decode( $plain, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$plain = trim( preg_replace( '/\s+/u', ' ', $plain ) );
+	if ( '' === $plain ) {
+		return 0;
+	}
+	if ( preg_match_all( '/[\p{L}\p{N}]+(?:[\'’\-][\p{L}\p{N}]+)*/u', $plain, $matches ) ) {
+		return count( $matches[0] );
+	}
+	return 0;
+}
+
+/**
+ * Read-time label from post word count (~200 words per minute).
  *
  * @param int|null $post_id Post ID.
  * @return string
@@ -197,7 +216,7 @@ add_filter( 'nav_menu_link_attributes', 'grok_news_nav_link_atts', 10, 3 );
 function grok_news_read_time( $post_id = null ) {
 	$post_id = $post_id ? (int) $post_id : get_the_ID();
 	$content = get_post_field( 'post_content', $post_id );
-	$words   = str_word_count( wp_strip_all_tags( (string) $content ) );
+	$words   = grok_news_word_count( $content );
 	$minutes = max( 1, (int) ceil( $words / 200 ) );
 	/* translators: %d: minutes */
 	return sprintf( _n( '%d min read', '%d min read', $minutes, 'grok-news' ), $minutes );

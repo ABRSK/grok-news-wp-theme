@@ -32,6 +32,10 @@
 	--page-wash: #f8f8f6;
 	--site-header-h: 3.5rem;
 	--content-max: 1200px;
+	--article-header-max: 52rem;
+	--article-cover-max: 45rem;
+	--article-measure: 42rem;
+	--article-media-max: 51rem;
 	--radius-featured: 28px;
 	--radius-card: 16px;
 	--radius-pill: 999px;
@@ -1108,6 +1112,7 @@ html.dark .gn-theme-toggle__icon--sun {
 .gn-article__header {
 	padding-top: 7rem;
 	padding-bottom: 2rem;
+	text-align: center;
 }
 
 @media (min-width: 640px) {
@@ -1116,10 +1121,18 @@ html.dark .gn-theme-toggle__icon--sun {
 	}
 }
 
+.gn-article__header .gn-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: min(var(--content-max), calc(var(--article-header-max) + 4rem));
+}
+
 .gn-article__meta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: center;
 	gap: 0.5rem 0.75rem;
 	margin: 0 0 1rem;
 	font-size: 13px;
@@ -1128,12 +1141,13 @@ html.dark .gn-theme-toggle__icon--sun {
 
 .gn-article__title {
 	margin: 0;
-	max-width: 22ch;
+	max-width: var(--article-header-max);
 	font-size: 40px;
 	line-height: 1.08;
 	font-weight: 525;
 	letter-spacing: -0.015em;
 	color: hsl(var(--primary));
+	text-align: center;
 	text-wrap: balance;
 }
 
@@ -1149,10 +1163,13 @@ html.dark .gn-theme-toggle__icon--sun {
 	font-size: 18px;
 	line-height: 1.55;
 	color: hsl(var(--secondary));
+	text-align: center;
 }
 
 .gn-article__hero {
-	margin: 2rem 0 2.5rem;
+	width: 100%;
+	max-width: var(--article-cover-max);
+	margin: 2rem auto 2.5rem;
 	overflow: hidden;
 	border-radius: var(--radius-featured);
 	background: var(--gc-card-surface);
@@ -1166,11 +1183,19 @@ html.dark .gn-theme-toggle__icon--sun {
 }
 
 .gn-prose {
-	max-width: 42rem;
+	--gn-prose-text: var(--article-measure);
+	--gn-prose-media: min(100%, var(--article-media-max));
+	max-width: var(--gn-prose-media);
 	margin-inline: auto;
 	font-size: 17px;
 	line-height: 1.7;
 	color: color-mix(in srgb, hsl(var(--primary)) 88%, transparent);
+}
+
+.gn-prose > * {
+	max-width: var(--gn-prose-text);
+	margin-left: auto;
+	margin-right: auto;
 }
 
 .gn-prose > *:first-child {
@@ -1182,7 +1207,7 @@ html.dark .gn-theme-toggle__icon--sun {
 	color: hsl(var(--primary));
 	font-weight: 525;
 	letter-spacing: -0.01em;
-	margin: 2rem 0 0.75rem;
+	margin: 2rem auto 0.75rem;
 }
 
 .gn-prose a {
@@ -1190,9 +1215,95 @@ html.dark .gn-theme-toggle__icon--sun {
 	text-underline-offset: 2px;
 }
 
+.gn-prose > img,
+.gn-prose > figure,
+.gn-prose > .wp-block-image,
+.gn-prose > .wp-caption,
+.gn-prose > .wp-block-gallery,
+.gn-prose > .gallery,
+.gn-prose > .alignwide,
+.gn-prose > p:has(> img:only-child),
+.gn-prose > p:has(> a:only-child > img:only-child) {
+	max-width: var(--gn-prose-media);
+	width: 100%;
+}
+
+.gn-prose > .alignfull,
+.gn-prose .alignfull {
+	max-width: min(100%, calc(var(--content-max) - 4rem));
+	width: 100%;
+}
+
 .gn-prose img {
-	border-radius: 12px;
+	border-radius: var(--radius-card);
 	margin: 1.5rem 0;
+}
+
+.gn-prose > img,
+.gn-prose > figure img,
+.gn-prose > .wp-block-image img,
+.gn-prose > .wp-caption img,
+.gn-prose > p:has(> img:only-child) img,
+.gn-prose > p:has(> a:only-child > img:only-child) img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.gn-prose figure,
+.gn-prose .wp-block-image,
+.gn-prose .wp-caption {
+	margin-top: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.gn-prose figure img,
+.gn-prose .wp-block-image img,
+.gn-prose .wp-caption img {
+	margin: 0;
+}
+
+.gn-prose figcaption,
+.gn-prose .wp-caption-text,
+.gn-prose .wp-element-caption {
+	margin-top: 0.75rem;
+	font-size: 13px;
+	line-height: 1.45;
+	color: hsl(var(--secondary));
+	text-align: left;
+}
+
+.gn-prose .alignleft,
+.gn-prose .alignright {
+	width: auto;
+	max-width: min(100%, 50%);
+}
+
+.gn-prose .alignleft {
+	float: left;
+	margin: 0.35rem 1.25rem 1rem 0;
+}
+
+.gn-prose .alignright {
+	float: right;
+	margin: 0.35rem 0 1rem 1.25rem;
+}
+
+.gn-prose .wp-caption {
+	max-width: 100%;
+}
+
+@media (max-width: 639px) {
+	.gn-prose .alignleft,
+	.gn-prose .alignright {
+		float: none;
+		display: block;
+		max-width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+	}
 }
 
 .gn-search-form {
