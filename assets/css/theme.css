@@ -33,7 +33,6 @@
 	--site-header-h: 3.5rem;
 	--content-max: 1200px;
 	--article-header-max: 52rem;
-	--article-cover-max: 45rem;
 	--article-measure: 42rem;
 	--article-media-max: 51rem;
 	--radius-featured: 28px;
@@ -1168,7 +1167,7 @@ html.dark .gn-theme-toggle__icon--sun {
 
 .gn-article__hero {
 	width: 100%;
-	max-width: var(--article-cover-max);
+	max-width: var(--article-media-max);
 	margin: 2rem auto 2.5rem;
 	overflow: hidden;
 	border-radius: var(--radius-featured);
@@ -1230,7 +1229,7 @@ html.dark .gn-theme-toggle__icon--sun {
 
 .gn-prose > .alignfull,
 .gn-prose .alignfull {
-	max-width: min(100%, calc(var(--content-max) - 4rem));
+	max-width: var(--gn-prose-media);
 	width: 100%;
 }
 

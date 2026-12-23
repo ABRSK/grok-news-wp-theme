@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.2.3' );
+define( 'GROK_NEWS_VERSION', '1.2.4' );
 
 require get_template_directory() . '/inc/customizer.php';
 
