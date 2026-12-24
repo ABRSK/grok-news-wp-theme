@@ -1077,6 +1077,17 @@ html.dark .gn-theme-toggle__icon--sun {
 	color: hsl(var(--secondary));
 }
 
+.gn-footer__credit {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.gn-footer__credit:hover,
+.gn-footer__credit:focus-visible {
+	color: hsl(var(--primary));
+}
+
 /* —— Single / archive / search / 404 —— */
 .gn-page-head {
 	padding-top: 7rem;

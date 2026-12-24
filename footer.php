@@ -82,7 +82,12 @@
 					&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?>
 					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 				</span>
-				<span><?php esc_html_e( 'WordPress theme inspired by grok.com/news', 'grok-news' ); ?></span>
+				<span>
+					<a class="gn-footer__credit" href="https://github.com/ABRSK/grok-news-wp-theme" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Inspired by Grok News', 'grok-news' ); ?>
+						<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'grok-news' ); ?></span>
+					</a>
+				</span>
 			</div>
 		</div>
 	</footer>
