@@ -45,7 +45,8 @@ Homepage list rows show a **Read** label on the right.
 1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
 2. Open the **Article** section.
 3. Change **Read label** — for example to `Читать`.
-4. **Publish**.
+4. Change **Read the post label** on the featured story — for example to `Читать статью`.
+5. **Publish**.
 
 ## Homepage post counts
 

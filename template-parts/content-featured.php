@@ -31,7 +31,7 @@ $post_id = get_the_ID();
 			<?php if ( has_excerpt() || get_the_content() ) : ?>
 				<p class="gn-featured__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 28 ) ); ?></p>
 			<?php endif; ?>
-			<span class="gn-featured__read"><?php esc_html_e( 'Read the post', 'grok-news' ); ?></span>
+			<span class="gn-featured__read"><?php echo esc_html( grok_news_read_post_label() ); ?></span>
 		</span>
 	</a>
 </article>
