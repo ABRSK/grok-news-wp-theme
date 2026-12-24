@@ -20,7 +20,7 @@ $post_id = get_the_ID();
 					<span class="gn-list__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 28 ) ); ?></span>
 				<?php endif; ?>
 			</span>
-			<span class="gn-list__read"><?php esc_html_e( 'Read', 'grok-news' ); ?></span>
+			<span class="gn-list__read"><?php echo esc_html( grok_news_read_label() ); ?></span>
 		</a>
 	</article>
 </li>

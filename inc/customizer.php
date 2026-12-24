@@ -135,6 +135,24 @@ function grok_news_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_setting(
+		'grok_news_read_label',
+		array(
+			'default'           => grok_news_read_label_default(),
+			'sanitize_callback' => 'grok_news_sanitize_read_label',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'grok_news_read_label',
+		array(
+			'label'       => __( 'Read label', 'grok-news' ),
+			'description' => __( 'Shown on homepage list rows, for example “Read” or “Читать”.', 'grok-news' ),
+			'section'     => 'grok_news_article',
+			'type'        => 'text',
+		)
+	);
+
 	$wp_customize->add_section(
 		'grok_news_feed',
 		array(
@@ -320,6 +338,38 @@ function grok_news_sanitize_read_time_label( $value ) {
 function grok_news_read_time_label() {
 	$default = grok_news_read_time_label_default();
 	$value   = get_theme_mod( 'grok_news_read_time_label', $default );
+	$value   = is_string( $value ) ? trim( $value ) : '';
+	return '' === $value ? $default : $value;
+}
+
+/**
+ * Default homepage list “Read” label.
+ *
+ * @return string
+ */
+function grok_news_read_label_default() {
+	return __( 'Read', 'grok-news' );
+}
+
+/**
+ * Sanitize the Read label; empty falls back to the default.
+ *
+ * @param string $value Raw value.
+ * @return string
+ */
+function grok_news_sanitize_read_label( $value ) {
+	$value = sanitize_text_field( is_string( $value ) ? $value : '' );
+	return '' === $value ? grok_news_read_label_default() : $value;
+}
+
+/**
+ * Read label from the Customizer.
+ *
+ * @return string
+ */
+function grok_news_read_label() {
+	$default = grok_news_read_label_default();
+	$value   = get_theme_mod( 'grok_news_read_label', $default );
 	$value   = is_string( $value ) ? trim( $value ) : '';
 	return '' === $value ? $default : $value;
 }

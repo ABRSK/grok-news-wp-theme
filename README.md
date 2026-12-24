@@ -38,6 +38,15 @@ The featured story and single posts show a computed reading time such as `4 min 
 3. Change **Reading time label** — for example to `минут чтения`. The number of minutes stays automatic.
 4. **Publish**.
 
+## Edit the Read label
+
+Homepage list rows show a **Read** label on the right.
+
+1. In wp-admin go to **Appearance → Customize** (or the top admin bar **Customize**).
+2. Open the **Article** section.
+3. Change **Read label** — for example to `Читать`.
+4. **Publish**.
+
 ## Homepage post counts
 
 Below the featured story, the homepage shows image cards and then a text-only list.
@@ -58,7 +67,7 @@ The site follows the visitor’s device light/dark setting by default. A moon/su
 |---------------|------------|
 | Featured hero article | Sticky post, else latest post |
 | Image cards | Next 3, 6, or 9 posts (Customizer → News feed) |
-| Dated list + “Read” | Next list posts, default 4 (Customizer → News feed, max 50) |
+| Dated list + “Read” | Next list posts, default 4 (Customizer → News feed, max 50); label editable in Customizer → Article |
 | Category uppercase label | First post category |
 | Dates like `14 Dec 2026` | Custom `j M Y` |
 
