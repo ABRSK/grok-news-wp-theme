@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GROK_NEWS_VERSION', '1.2.10' );
+define( 'GROK_NEWS_VERSION', '1.2.11' );
 
 require get_template_directory() . '/inc/customizer.php';
 
@@ -126,6 +126,32 @@ function grok_news_category_label( $post_id = null ) {
 		return $cats[0]->name;
 	}
 	return __( 'News', 'grok-news' );
+}
+
+/**
+ * Print post tags under single-post content. Renders nothing when untagged.
+ *
+ * @param int|null $post_id Post ID.
+ */
+function grok_news_the_tags( $post_id = null ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$tags    = get_the_tags( $post_id );
+	if ( empty( $tags ) || is_wp_error( $tags ) ) {
+		return;
+	}
+	?>
+	<nav class="gn-article__tags" aria-label="<?php esc_attr_e( 'Tags', 'grok-news' ); ?>">
+		<ul class="gn-article__tag-list">
+			<?php foreach ( $tags as $tag ) : ?>
+				<li>
+					<a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>" rel="tag">
+						<?php echo esc_html( $tag->name ); ?>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</nav>
+	<?php
 }
 
 /**

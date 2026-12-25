@@ -1225,6 +1225,46 @@ html.dark .gn-theme-toggle__icon--sun {
 	text-underline-offset: 2px;
 }
 
+.gn-article__tags {
+	max-width: var(--article-measure);
+	margin: 2rem auto 0;
+}
+
+.gn-article__tag-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.gn-article__tag-list a {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid hsl(var(--border));
+	border-radius: var(--radius-pill);
+	background: hsl(var(--background));
+	color: hsl(var(--secondary));
+	font-size: 13px;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.gn-article__tag-list a:hover,
+.gn-article__tag-list a:focus-visible {
+	color: hsl(var(--primary));
+	border-color: color-mix(in srgb, hsl(var(--primary)) 28%, hsl(var(--border)));
+	background: hsl(var(--background-hover));
+}
+
+.gn-article__tag-list a:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px color-mix(in srgb, hsl(var(--primary)) 20%, transparent);
+}
+
 .gn-prose > img,
 .gn-prose > figure,
 .gn-prose > .wp-block-image,

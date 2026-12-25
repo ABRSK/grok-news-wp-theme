@@ -71,6 +71,7 @@ The site follows the visitor’s device light/dark setting by default. A moon/su
 | Dated list + “Read” | Next list posts, default 4 (Customizer → News feed, max 50); label editable in Customizer → Article |
 | Category uppercase label | First post category |
 | Dates like `14 Dec 2026` | Custom `j M Y` |
+| Post tags | Shown under single-post content; each tag links to its archive. Hidden when a post has no tags |
 
 ## Design notes
 

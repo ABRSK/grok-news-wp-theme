@@ -44,6 +44,7 @@ get_header();
 			<div class="gn-prose">
 				<?php the_content(); ?>
 			</div>
+			<?php grok_news_the_tags(); ?>
 		</div>
 	</article>
 <?php endwhile; ?>
